@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日安職人烘焙 | 節慶限定</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Noto+Serif+TC:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --cream: #fdf6ed;
+            --parchment: #f5ead8;
+            --warm-white: #fefcf8;
+            --gold: #c8973a;
+            --gold-light: #e8b96a;
+            --gold-dark: #9a6f22;
+            --brown: #5c3d1e;
+            --brown-light: #8b5e34;
+            --brown-pale: #c4a882;
+            --charcoal: #2c2318;
+            --stone: #7a6652;
+            --stone-light: #b5a08a;
+            --stone-pale: #e8ddd0;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--cream);
+            font-family: 'Noto Sans TC', sans-serif;
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        /* ── NOISE TEXTURE OVERLAY ── */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--parchment); }
+        ::-webkit-scrollbar-thumb { background: var(--brown-pale); border-radius: 3px; }
+
+        /* ── HEADER ── */
+        header {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(253,246,237,0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(200,151,58,0.2);
+            padding: 0 2rem;
+        }
+
+        .header-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 12px;
+            text-decoration: none; cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 42px; height: 42px;
+            border: 1.5px solid var(--gold);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--gold);
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .logo:hover .logo-icon {
+            background: var(--gold);
+            color: var(--warm-white);
+        }
+
+        .logo-text {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--brown);
+            letter-spacing: 0.15em;
+            line-height: 1.1;
+        }
+
+        .logo-sub {
+            font-size: 0.55rem;
+            letter-spacing: 0.3em;
+            color: var(--stone);
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            display: block;
+            font-weight: 400;
+        }
+
+        nav { display: flex; gap: 36px; }
+        nav a {
+            text-decoration: none;
+            font-size: 0.82rem;
+            letter-spacing: 0.12em;
+            color: var(--stone);
+            transition: color 0.2s;
+            padding-bottom: 3px;
+            border-bottom: 1px solid transparent;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--gold-dark);
+            border-bottom-color: var(--gold);
+        }
+
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .header-actions button {
+            background: none; border: none; cursor: pointer;
+            color: var(--stone); font-size: 1.1rem;
+            transition: color 0.2s; position: relative;
+        }
+        .header-actions button:hover { color: var(--gold-dark); }
+
+        .cart-badge {
+            position: absolute; top: -8px; right: -8px;
+            background: var(--gold);
+            color: white;
+            font-size: 9px; font-weight: 700;
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            display: none;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) { .hero { height: 360px; } }
+
+        .hero-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: brightness(0.55) saturate(0.9);
+            transform-origin: center;
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroZoom {
+            from { transform: scale(1); }
+            to   { transform: scale(1.05); }
+        }
+
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, rgba(44,35,24,0.1) 0%, rgba(44,35,24,0.55) 100%);
+        }
+
+        .hero-content {
+            position: absolute; inset: 0;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center;
+            color: var(--warm-white);
+            padding: 2rem;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            letter-spacing: 0.4em;
+            color: var(--gold-light);
+            margin-bottom: 16px;
+            animation: fadeUp 0.9s 0.1s both;
+        }
+
+        .hero-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            line-height: 1.2;
+            margin-bottom: 18px;
+            text-shadow: 0 2px 24px rgba(0,0,0,0.3);
+            animation: fadeUp 0.9s 0.25s both;
+        }
+
+        .hero-sub {
+            font-size: 0.95rem;
+            font-weight: 300;
+            letter-spacing: 0.22em;
+            color: rgba(255,255,255,0.82);
+            animation: fadeUp 0.9s 0.4s both;
+        }
+
+        .hero-divider {
+            width: 48px; height: 1px;
+            background: var(--gold-light);
+            margin: 20px auto 20px;
+            animation: fadeUp 0.9s 0.35s both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity:0; transform:translateY(20px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+
+        /* ── SECTION ── */
+        .section { max-width: 1360px; margin: 0 auto; padding: 80px 2rem; }
+
+        .section-header {
+            display: flex; align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 56px;
+        }
+
+        .section-title-wrap {}
+        
+        .section-eyebrow {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.9rem;
+            letter-spacing: 0.35em;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            font-weight: 700;
+            color: var(--brown);
+            letter-spacing: 0.06em;
+        }
+
+        .section-line {
+            width: 56px; height: 2px;
+            background: linear-gradient(to right, var(--gold), transparent);
+            margin-top: 12px;
+        }
+
+        .nav-arrows { display: flex; gap: 10px; }
+        .nav-arrow {
+            width: 42px; height: 42px;
+            border: 1px solid var(--stone-pale);
+            background: transparent;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--stone);
+            font-size: 0.75rem;
+            transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .nav-arrow:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(200,151,58,0.06);
+        }
+
+        /* ── PRODUCT GRID ── */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+
+        @media (max-width: 1024px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 560px)  { .product-grid { grid-template-columns: 1fr; } }
+
+        .product-card {
+            background: var(--warm-white);
+            border: 1px solid rgba(200,151,58,0.15);
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex; flex-direction: column;
+            transition: box-shadow 0.35s, transform 0.35s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 20px 60px rgba(92,61,30,0.12);
+            transform: translateY(-4px);
+        }
+
+        /* Badge */
+        .badge {
+            position: absolute; top: 16px; left: 16px;
+            z-index: 2;
+            background: var(--gold);
+            color: white;
+            font-size: 0.62rem;
+            letter-spacing: 0.18em;
+            padding: 4px 10px;
+            font-weight: 500;
+        }
+
+        .badge-sold {
+            background: var(--stone);
+        }
+
+        .badge-mini {
+            background: var(--brown-light);
+        }
+
+        /* Image */
+        .card-img-wrap {
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            position: relative;
+            background: var(--parchment);
+        }
+
+        .card-img-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+
+        .product-card:hover .card-img-wrap img { transform: scale(1.06); }
+
+        /* Sold out overlay */
+        .sold-overlay {
+            position: absolute; inset: 0;
+            background: rgba(253,246,237,0.6);
+            backdrop-filter: blur(3px);
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .sold-label {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            color: var(--charcoal);
+            border: 1px solid var(--charcoal);
+            padding: 8px 24px;
+            background: rgba(253,246,237,0.9);
+        }
+
+        /* Add to cart hover */
+        .cart-hover {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 14px 20px;
+            background: linear-gradient(to top, rgba(44,35,24,0.92) 0%, transparent 100%);
+            transform: translateY(100%);
+            transition: transform 0.35s;
+        }
+
+        .product-card:hover .cart-hover { transform: translateY(0); }
+
+        .btn-cart {
+            width: 100%;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.6);
+            color: white;
+            padding: 10px;
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        .btn-cart:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        /* Card body */
+        .card-body {
+            padding: 20px 22px 22px;
+            display: flex; flex-direction: column; flex: 1;
+        }
+
+        .card-name {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--brown);
+            margin-bottom: 8px;
+            line-height: 1.5;
+            letter-spacing: 0.04em;
+        }
+
+        .card-desc {
+            font-size: 0.78rem;
+            color: var(--stone);
+            line-height: 1.7;
+            margin-bottom: 18px;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            display: flex; align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px solid var(--stone-pale);
+        }
+
+        .card-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--gold-dark);
+            letter-spacing: 0.02em;
+        }
+
+        .card-weight {
+            font-size: 0.7rem;
+            color: var(--stone-light);
+            letter-spacing: 0.12em;
+        }
+
+        .btn-add-small {
+            width: 34px; height: 34px;
+            border: 1px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .btn-add-small:hover {
+            background: var(--gold);
+            color: white;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            border-top: 1px solid rgba(200,151,58,0.2);
+            background: var(--warm-white);
+        }
+
+        .footer-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 40px 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--brown-pale);
+            letter-spacing: 0.3em;
+            margin-bottom: 12px;
+        }
+
+        .footer-copy {
+            font-size: 0.72rem;
+            color: var(--stone-light);
+            letter-spacing: 0.12em;
+        }
+
+        /* ── CART SIDEBAR ── */
+        .cart-sidebar {
+            position: fixed; top: 0; right: 0; bottom: 0;
+            width: 420px;
+            background: var(--warm-white);
+            z-index: 60;
+            display: flex; flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+            box-shadow: -8px 0 60px rgba(44,35,24,0.12);
+        }
+
+        @media (max-width: 480px) { .cart-sidebar { width: 100%; } }
+
+        .cart-sidebar.open { transform: translateX(0); }
+
+        .cart-head {
+            padding: 24px 28px;
+            border-bottom: 1px solid var(--stone-pale);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .cart-head-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--brown);
+            letter-spacing: 0.12em;
+        }
+
+        .btn-close {
+            background: none; border: none; cursor: pointer;
+            color: var(--stone); font-size: 1.1rem;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .btn-close:hover { background: var(--parchment); color: var(--brown); }
+
+        .cart-body {
+            flex: 1; overflow-y: auto; padding: 24px 28px;
+        }
+
+        .cart-empty {
+            height: 100%;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            color: var(--stone-light);
+            gap: 14px;
+        }
+
+        .cart-empty i { font-size: 2.5rem; opacity: 0.3; }
+        .cart-empty p { font-size: 0.88rem; letter-spacing: 0.12em; }
+        .cart-empty a { font-size: 0.78rem; color: var(--gold-dark); cursor: pointer; text-decoration: underline; }
+
+        .cart-item {
+            display: flex; gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--stone-pale);
+            position: relative;
+            align-items: flex-start;
+        }
+
+        .cart-item img {
+            width: 72px; height: 88px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info { flex: 1; }
+        .cart-item-name {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 0.85rem; font-weight: 600;
+            color: var(--brown); margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .cart-item-price { font-size: 0.8rem; color: var(--gold-dark); margin-bottom: 10px; }
+
+        .qty-ctrl {
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .qty-btn {
+            width: 26px; height: 26px;
+            border: 1px solid var(--stone-pale);
+            background: none; cursor: pointer;
+            color: var(--stone); font-size: 0.7rem;
+            border-radius: 2px;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover { border-color: var(--gold); color: var(--gold); }
+        .qty-num { font-size: 0.85rem; font-weight: 600; color: var(--brown); min-width: 20px; text-align: center; }
+
+        .btn-remove {
+            position: absolute; top: 14px; right: 0;
+            background: none; border: none; cursor: pointer;
+            color: var(--stone-pale); font-size: 0.8rem;
+            transition: color 0.2s;
+        }
+
+        .btn-remove:hover { color: #c0392b; }
+
+        .cart-foot {
+            padding: 24px 28px;
+            border-top: 1px solid var(--stone-pale);
+            background: var(--parchment);
+        }
+
+        .cart-total-row {
+            display: flex; justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 18px;
+        }
+
+        .cart-total-label {
+            font-size: 0.78rem; letter-spacing: 0.12em; color: var(--stone);
+        }
+
+        .cart-total-amount {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem; font-weight: 600;
+            color: var(--gold-dark);
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background: var(--brown);
+            color: var(--cream);
+            border: none; cursor: pointer;
+            padding: 16px;
+            font-size: 0.82rem;
+            letter-spacing: 0.25em;
+            font-family: 'Noto Sans TC', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .btn-checkout:hover { background: var(--charcoal); }
+
+        /* ── OVERLAY ── */
+        .overlay {
+            position: fixed; inset: 0;
+            background: rgba(44,35,24,0.45);
+            backdrop-filter: blur(4px);
+            z-index: 55;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.35s;
+        }
+
+        .overlay.visible { opacity: 1; pointer-events: auto; }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(60px);
+            background: var(--charcoal);
+            color: var(--cream);
+            padding: 12px 28px;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            z-index: 70;
+            opacity: 0;
+            transition: all 0.3s;
+            display: flex; align-items: center; gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .toast-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; }
+
+        /* ── MODAL ── */
+        .modal-bg {
+            position: fixed; inset: 0;
+            background: rgba(44,35,24,0.55);
+            backdrop-filter: blur(6px);
+            z-index: 80;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-bg.visible { opacity: 1; pointer-events: auto; }
+
+        .modal-box {
+            background: var(--warm-white);
+            padding: 48px 40px;
+            max-width: 380px; width: calc(100% - 40px);
+            transform: scale(0.95);
+            transition: transform 0.3s;
+            border-top: 2px solid var(--gold);
+        }
+
+        .modal-bg.visible .modal-box { transform: scale(1); }
+
+        .modal-icon {
+            width: 48px; height: 48px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--gold); font-size: 1.1rem;
+            margin: 0 auto 20px;
+        }
+
+        .modal-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.1rem; font-weight: 600;
+            text-align: center; color: var(--brown);
+            margin-bottom: 12px;
+        }
+
+        .modal-msg {
+            font-size: 0.83rem; line-height: 1.9;
+            text-align: center; color: var(--stone);
+            margin-bottom: 28px;
+        }
+
+        .modal-btns { display: flex; gap: 12px; }
+
+        .modal-btn {
+            flex: 1; padding: 13px;
+            font-size: 0.78rem; letter-spacing: 0.15em;
+            cursor: pointer; border: none;
+            font-family: 'Noto Sans TC', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .modal-btn-cancel {
+            background: var(--stone-pale); color: var(--stone);
+        }
+
+        .modal-btn-cancel:hover { background: var(--parchment); }
+
+        .modal-btn-confirm {
+            background: var(--brown); color: var(--cream);
+        }
+
+        .modal-btn-confirm:hover { background: var(--charcoal); }
+
+        /* ── MOBILE NAV HIDDEN ── */
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .section { padding: 56px 1.25rem; }
+            .section-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-inner">
+        <a class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-bread-slice"></i></div>
+            <div class="logo-text">
+                日安職人烘焙
+                <span class="logo-sub">Bonjour Artisan Bakery</span>
+            </div>
+        </a>
+
+        <nav>
+            <a href="#">首頁</a>
+            <a href="#">麵包專區</a>
+            <a href="#">蛋糕甜點</a>
+            <a href="#" class="active">節慶限定</a>
+            <a href="#">關於我們</a>
+        </nav>
+
+        <div class="header-actions">
+            <button><i class="fa-regular fa-user"></i></button>
+            <button onclick="toggleCart()" style="position:relative">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <span id="cart-count" class="cart-badge">0</span>
+            </button>
+            <button class="mobile-menu" style="display:none"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=2000&auto=format&fit=crop" alt="節慶麵包" class="hero-img">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <p class="hero-eyebrow">Festive Collection 2026</p>
+        <h1 class="hero-title">節慶限定系列</h1>
+        <div class="hero-divider"></div>
+        <p class="hero-sub">嚴選義大利百年發酵工藝，品味最純粹的溫暖</p>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<main>
+    <div class="section">
+        <div class="section-header">
+            <div class="section-title-wrap">
+                <span class="section-eyebrow">Italian Classic</span>
+                <h2 class="section-title">義大利經典水果麵包</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="nav-arrows">
+                <button class="nav-arrow"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="nav-arrow"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="product-grid" id="product-list"></div>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <p class="footer-logo">Bonjour Artisan Bakery</p>
+        <p class="footer-copy">&copy; 2026 日安職人烘焙. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-head">
+        <h2 class="cart-head-title">購物車</h2>
+        <button class="btn-close" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-foot">
+        <div class="cart-total-row">
+            <span class="cart-total-label">訂單總計</span>
+            <span class="cart-total-amount" id="cart-total">NT$ 0</span>
+        </div>
+        <button class="btn-checkout" onclick="handleCheckout()">前 往 結 帳</button>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+    <div class="toast-dot"></div>
+    已成功加入購物車
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg">
+    <div class="modal-box">
+        <div class="modal-icon" id="modal-icon"><i class="fa-solid fa-bell"></i></div>
+        <h3 class="modal-title" id="modal-title">提示</h3>
+        <p class="modal-msg" id="modal-msg"></p>
+        <div class="modal-btns" id="modal-btns"></div>
+    </div>
+</div>
+
+<script>
+    const products = [
+        {
+            id: 1,
+            name: "經典米蘭水果麵包",
+            sub: "Panettone Milano",
+            desc: "重達一公斤的經典美味，義大利百年老廠嚴選果乾，節慶送禮首選。",
+            price: 2200,
+            weight: "1000g",
+            badge: "預購商品",
+            image: "https://images.unsplash.com/photo-1598373182133-52452f7691ef?q=80&w=600&auto=format&fit=crop",
+            soldOut: false
+        },
+        {
+            id: 2,
+            name: "在地風土水果麵包",
+            sub: "Taiwan Terroir",
+            desc: "融合台灣在地農產的創新風味，嚴選鳳梨、芒果等百分百台灣果乾。",
+            price: 1080,
+            weight: "500g",
+            badge: "台灣限定",
+            image: "https://images.unsplash.com/photo-1605807646983-377bc5a76493?q=80&w=600&auto=format&fit=crop",
+            soldOut: false
+        },
+        {
+            id: 3,
+            name: "提拉米蘇風味水果麵包",
+            sub: "Tiramisu Edition",
+            desc: "大人系的微苦咖啡香與香濃瑪斯卡彭起司，成熟韻味的節慶限量版。",
+            price: 1100,
+            weight: "500g",
+            badge: "已售完",
+            image: "https://images.unsplash.com/photo-1582293041079-7814c2f12063?q=80&w=600&auto=format&fit=crop",
+            soldOut: true
+        },
+        {
+            id: 4,
+            name: "迷你經典原味水果麵包",
+            sub: "Mini Classic",
+            desc: "適合個人獨享，道地義式天然酵母慢發酵，嚴選蜜漬橙皮與葡萄乾，隨時品嚐最純粹的風味。",
+            price: 520,
+            weight: "250g",
+            badge: "迷你版",
+            image: "https://images.unsplash.com/photo-1609501886186-d4de01248beb?q=80&w=600&auto=format&fit=crop",
+            soldOut: false
+        }
+    ];
+
+    let cart = [];
+    let isCartOpen = false;
+
+    const fmt = p => `NT$ ${p.toLocaleString()}`;
+
+    function renderProducts() {
+        const el = document.getElementById('product-list');
+        el.innerHTML = products.map(p => `
+            <div class="product-card">
+                ${p.soldOut
+                    ? `<span class="badge badge-sold">${p.badge}</span>`
+                    : p.id === 4
+                        ? `<span class="badge badge-mini">${p.badge}</span>`
+                        : `<span class="badge">${p.badge}</span>`
+                }
+                <div class="card-img-wrap">
+                    <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1598373182133-52452f7691ef?q=80&w=600&auto=format&fit=crop'">
+                    ${p.soldOut
+                        ? `<div class="sold-overlay"><span class="sold-label">已 售 完</span></div>`
+                        : `<div class="cart-hover">
+                                <button class="btn-cart" onclick="addToCart(${p.id})">
+                                    <i class="fa-solid fa-plus" style="margin-right:6px;font-size:0.65rem"></i>加 入 購 物 車
+                                </button>
+                           </div>`
+                    }
+                </div>
+                <div class="card-body">
+                    <h3 class="card-name">${p.name}</h3>
+                    <p class="card-desc">${p.desc}</p>
+                    <div class="card-footer">
+                        <div>
+                            <div class="card-price">${fmt(p.price)}</div>
+                            <div class="card-weight">${p.weight}</div>
+                        </div>
+                        ${!p.soldOut
+                            ? `<button class="btn-add-small" onclick="addToCart(${p.id})" title="加入購物車">
+                                    <i class="fa-solid fa-plus"></i>
+                               </button>`
+                            : ''
+                        }
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function addToCart(id) {
+        const p = products.find(x => x.id === id);
+        if (!p || p.soldOut) return;
+        const ex = cart.find(x => x.id === id);
+        if (ex) ex.quantity += 1;
+        else cart.push({ ...p, quantity: 1 });
+        updateCartUI();
+        showToast();
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(x => x.id !== id);
+        updateCartUI();
+    }
+
+    function changeQty(id, d) {
+        const item = cart.find(x => x.id === id);
+        if (!item) return;
+        item.quantity += d;
+        if (item.quantity <= 0) removeFromCart(id);
+        else updateCartUI();
+    }
+
+    function updateCartUI() {
+        const body = document.getElementById('cart-body');
+        const totalEl = document.getElementById('cart-total');
+        const countEl = document.getElementById('cart-count');
+
+        const totalItems = cart.reduce((s, i) => s + i.quantity, 0);
+        if (totalItems > 0) {
+            countEl.textContent = totalItems > 99 ? '99+' : totalItems;
+            countEl.style.display = 'flex';
+        } else {
+            countEl.style.display = 'none';
+        }
+
+        if (cart.length === 0) {
+            body.innerHTML = `<div class="cart-empty">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <p>購物車空空的耶</p>
+                <a onclick="toggleCart()">繼續選購</a>
+            </div>`;
+            totalEl.textContent = 'NT$ 0';
+            return;
+        }
+
+        let total = 0;
+        body.innerHTML = cart.map(item => {
+            total += item.price * item.quantity;
+            return `<div class="cart-item">
+                <img src="${item.image}" alt="${item.name}">
+                <div class="cart-item-info">
+                    <div class="cart-item-name">${item.name}</div>
+                    <div class="cart-item-price">${fmt(item.price)}</div>
+                    <div class="qty-ctrl">
+                        <button class="qty-btn" onclick="changeQty(${item.id},-1)"><i class="fa-solid fa-minus"></i></button>
+                        <span class="qty-num">${item.quantity}</span>
+                        <button class="qty-btn" onclick="changeQty(${item.id},1)"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+                <button class="btn-remove" onclick="removeFromCart(${item.id})"><i class="fa-solid fa-trash-can"></i></button>
+            </div>`;
+        }).join('');
+
+        totalEl.textContent = fmt(total);
+    }
+
+    function toggleCart() {
+        isCartOpen = !isCartOpen;
+        document.getElementById('cart-sidebar').classList.toggle('open', isCartOpen);
+        document.getElementById('overlay').classList.toggle('visible', isCartOpen);
+        document.body.style.overflow = isCartOpen ? 'hidden' : '';
+    }
+
+    function showToast() {
+        const t = document.getElementById('toast');
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    /* Modal */
+    let _resolve = null;
+    function showModal(opts) {
+        return new Promise(res => {
+            _resolve = res;
+            const bg = document.getElementById('modal-bg');
+            document.getElementById('modal-title').textContent = opts.title || '提示';
+            document.getElementById('modal-msg').innerHTML = opts.msg || '';
+            const icon = document.getElementById('modal-icon');
+            const btns = document.getElementById('modal-btns');
+            btns.innerHTML = '';
+
+            if (opts.type === 'confirm') {
+                icon.innerHTML = '<i class="fa-solid fa-circle-question"></i>';
+                const cancel = document.createElement('button');
+                cancel.className = 'modal-btn modal-btn-cancel';
+                cancel.textContent = '取消';
+                cancel.onclick = () => closeModal(false);
+                const confirm = document.createElement('button');
+                confirm.className = 'modal-btn modal-btn-confirm';
+                confirm.textContent = '確認結帳';
+                confirm.onclick = () => closeModal(true);
+                btns.append(cancel, confirm);
+            } else {
+                icon.innerHTML = opts.type === 'success'
+                    ? '<i class="fa-solid fa-check"></i>'
+                    : '<i class="fa-solid fa-bell"></i>';
+                const ok = document.createElement('button');
+                ok.className = 'modal-btn modal-btn-confirm';
+                ok.style.flex = 'none'; ok.style.width = '100%';
+                ok.textContent = '我知道了';
+                ok.onclick = () => closeModal(true);
+                btns.appendChild(ok);
+            }
+
+            bg.classList.add('visible');
+        });
+    }
+
+    function closeModal(result) {
+        document.getElementById('modal-bg').classList.remove('visible');
+        if (_resolve) { _resolve(result); _resolve = null; }
+    }
+
+    async function handleCheckout() {
+        if (cart.length === 0) {
+            await showModal({ title: '購物車空空的', msg: '請先將喜歡的商品加入購物車再結帳喔！', type: 'alert' });
+            return;
+        }
+        const qty = cart.reduce((s, i) => s + i.quantity, 0);
+        const amt = document.getElementById('cart-total').textContent;
+        const ok = await showModal({
+            title: '確認結帳',
+            msg: `您即將購買 <strong>${qty}</strong> 件商品，<br>總計金額為 <span style="color:var(--gold-dark);font-weight:700">${amt}</span>。<br><br>是否確認送出訂單？`,
+            type: 'confirm'
+        });
+        if (ok) {
+            toggleCart();
+            await showModal({ title: '訂單已成立！', msg: '感謝您的購買，我們將盡快為您安排出貨。<br>您可以在會員專區追蹤訂單狀態。', type: 'success' });
+            cart = [];
+            updateCartUI();
+        }
+    }
+
+    window.onload = () => { renderProducts(); updateCartUI(); };
+</script>
+</body>
+</html>
